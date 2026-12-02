@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,4 +22,8 @@ public class Instructor {
     private Integer age;
     @Column(length = 12, nullable = false)
     private String phoneNumber;
+
+    @OneToMany(mappedBy = "instructor")
+    private List<Course> courses;
+
 }
